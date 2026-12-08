@@ -10,7 +10,7 @@ const PREVIOUS_HOBBIES_PARAGRAPHS = [
 ];
 const HOBBIES =
   "In my free time, I'm either playing [Catan](/catan), running, lifting or playing/watching soccer - Arsenal fan, unfortunately.";
-const FALLBACK_README = `[@Boston University](https://www.youtube.com/watch?v=dQw4w9WgXcQ) CS, Economics
+const FALLBACK_README = `[@Boston University](https://www.bu.edu/) CS, Economics
 
 [@CASP Systems Lab](https://sites.bu.edu/casp/) Scalable & efficient stream processing systems
 
@@ -32,11 +32,6 @@ export async function getProfileReadmeHtml(): Promise<string> {
     console.warn('GitHub profile README unavailable; using the fallback intro.');
   }
 
-  // Keep the GitHub intro synced while preserving the site's informal version.
-  markdown = markdown.replace(
-    '[@Boston University](https://www.bu.edu/)',
-    '[@Boston University](https://www.youtube.com/watch?v=dQw4w9WgXcQ)',
-  );
   const paragraphs = markdown.trimEnd().split(/\r?\n[ \t]*\r?\n/);
   markdown = [
     ...paragraphs.filter(

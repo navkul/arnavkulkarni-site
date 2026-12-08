@@ -7,10 +7,7 @@ test('homepage renders the profile README and a plain blog list', async ({ page 
   expect((await page.goto('/'))?.status()).toBe(200);
   await expect(page).toHaveTitle('Arnav Kulkarni');
   await expect(page.locator('#about')).toContainText('@Boston University CS, Economics');
-  await expect(page.locator('#about a').first()).toHaveAttribute(
-    'href',
-    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-  );
+  await expect(page.locator('#about a').first()).toHaveAttribute('href', 'https://www.bu.edu/');
   await expect(page.locator('#about')).toContainText('Synced README fixture.');
   const catan = page.locator('#about').getByRole('link', { name: 'Catan', exact: true });
   await expect(catan).toHaveCount(1);
