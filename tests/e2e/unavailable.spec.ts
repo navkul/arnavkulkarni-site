@@ -9,7 +9,7 @@ test('GitHub outage keeps the intro and blogs available', async ({ page }) => {
     page.locator('#about').getByRole('link', { name: '@Boston University', exact: true }),
   ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
   await expect(
-    page.locator('#about').getByRole('link', { name: '@Catan', exact: true }),
+    page.locator('#about').getByRole('link', { name: 'Catan', exact: true }),
   ).toHaveCount(1);
   await expect(
     page.locator('#about p').filter({ hasText: 'Arsenal fan, unfortunately' }),
